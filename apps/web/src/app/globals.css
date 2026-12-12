@@ -1,0 +1,155 @@
+
+@import "tailwindcss";
+
+:root {
+  --background: #070b17;
+  --foreground: #f8fafc;
+  --blue: #527dff;
+  --purple: #a855f7;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(ellipse at 15% 15%, #183a7a55, transparent 38%),
+    radial-gradient(ellipse at 85% 80%, #7025a833, transparent 38%),
+    #070b17;
+  overflow-x: hidden;
+}
+
+/* Futuristic background */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#ffffff08 1px, transparent 1px),
+    linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent 90%);
+}
+
+/* 3D workspace */
+main {
+  perspective: 1200px;
+  isolation: isolate;
+}
+
+/* Glass sidebars */
+aside {
+  background: rgba(10, 17, 34, 0.82) !important;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 0 45px #00000035;
+}
+
+/* Glass cards and panels */
+[class*="rounded-2xl"][class*="border"] {
+  background-color: rgba(20, 31, 54, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-color: rgba(135, 160, 255, 0.15) !important;
+  box-shadow:
+    0 15px 35px #00000030,
+    inset 0 1px 0 #ffffff0c;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+}
+
+/* Floating 3D effect */
+[class*="rounded-2xl"][class*="border"]:hover {
+  transform: translateY(-4px) rotateX(1deg);
+  border-color: #6489ff65 !important;
+  box-shadow:
+    0 22px 45px #00000055,
+    0 0 22px #527dff16,
+    inset 0 1px 0 #ffffff15;
+}
+
+/* Premium buttons */
+button {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.13);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Blue neon focus */
+textarea:focus {
+  outline: none;
+}
+
+textarea {
+  font-family: inherit;
+  caret-color: #83a2ff;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080d19;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#527dff, #a855f7);
+  border-radius: 20px;
+}
+
+/* Selection */
+::selection {
+  background: #527dff70;
+  color: white;
+}
+
+/* Animations */
+@keyframes ambient {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
